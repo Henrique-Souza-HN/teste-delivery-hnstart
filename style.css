@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff8f0 0%, #ffe0b2 100%);
+    color: #3e2723;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#prato-dia {
+    margin-top: 15px;
+    font-size: 1.4em;
+    font-weight: bold;
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+}
+
+main {
+    display: flex;
+    padding: 30px 20px;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu {
+    flex: 3;
+}
+
+.menu h2, .carrinho h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #ff6f00;
+    text-align: center;
+    position: relative;
+}
+
+.menu h2::after, .carrinho h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #ff9800;
+    margin: 10px auto;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.produto {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    overflow: hidden;
+}
+
+.produto-imagem {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-color: #f5f5f5;
+}
+
+/* Special styling for PNG images to avoid black bars */
+.produto-imagem[src$=".png"] {
+    object-fit: contain;
+    background-color: white;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.produto h3 {
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    color: #3e2723;
+}
+
+.produto p {
+    font-size: 1.2em;
+    color: #ff6f00;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.produto button {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.produto button:hover {
+    background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.carrinho {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.carrinho ul {
+    list-style: none;
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.carrinho li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1em;
+}
+
+.carrinho li:last-child {
+    border-bottom: none;
+}
+
+.remover-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remover-btn:hover {
+    background-color: #d32f2f;
+    transform: scale(1.1);
+}
+
+#total {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff6f00;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.extras {
+    margin-top: 40px;
+}
+
+.extras h2 {
+    color: #ff9800;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2.2em;
+}
+
+#finalizar {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#finalizar:hover {
+    background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.pagamento {
+    margin: 25px 0;
+}
+
+.pagamento h3 {
+    margin-bottom: 12px;
+    color: #3e2723;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+#forma-pagamento {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff9800;
+    border-radius: 10px;
+    font-size: 1.1em;
+    background-color: white;
+    transition: border-color 0.3s;
+}
+
+#forma-pagamento:focus {
+    outline: none;
+    border-color: #f57c00;
+}
+
+.endereco {
+    margin: 25px 0;
+}
+
+.endereco h3 {
+    margin-bottom: 12px;
+    color: #3e2723;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+#endereco-entrega {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff9800;
+    border-radius: 10px;
+    font-size: 1.1em;
+    background-color: white;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+#endereco-entrega:focus {
+    outline: none;
+    border-color: #f57c00;
+}
+
+#endereco-entrega::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+        padding: 15px;
+        gap: 20px;
+    }
+    
+    header {
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+        line-height: 1.2;
+    }
+    
+    #prato-dia {
+        font-size: 1.2em;
+        padding: 8px 15px;
+        margin-top: 10px;
+    }
+    
+    .carrinho {
+        order: -1;
+        position: relative;
+        top: 0;
+        margin-bottom: 20px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .menu h2, .carrinho h2, .extras h2 {
+        font-size: 1.6em;
+    }
+    
+    .produtos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 15px;
+    }
+    
+    .produto {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .produto h3 {
+        font-size: 1.2em;
+    }
+    
+    .produto button {
+        padding: 15px 30px;
+        font-size: 1.1em;
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .carrinho li {
+        font-size: 1em;
+        padding: 10px 0;
+    }
+    
+    .remover-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+    
+    #finalizar {
+        padding: 18px;
+        font-size: 1.3em;
+    }
+    
+    #forma-pagamento {
+        padding: 15px;
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    .produto {
+        padding: 12px;
+    }
+    
+    .produto button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+    
+    .carrinho {
+        padding: 15px;
+    }
+}

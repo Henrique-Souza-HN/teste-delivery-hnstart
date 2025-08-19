@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAR DO SAM - Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Modelo De Site Da HN START</h1>
+        <div id="prato-dia">Prato do dia: <strong>Feijoada</strong></div>
+    </header>
+    <main>
+        <section class="menu">
+            <h2>Cardápio</h2>
+            <div id="produtos" class="produtos">
+                <!-- Itens do cardápio serão inseridos aqui via JavaScript -->
+            </div>
+        </section>
+        <aside class="carrinho">
+            <h2>Carrinho</h2>
+            <ul id="lista-carrinho"></ul>
+            <p>Total: R$ <span id="total">0.00</span></p>
+            <div class="pagamento">
+                <h3>Forma de Pagamento:</h3>
+                <select id="forma-pagamento">
+                    <option value="PIX">PIX</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+            </div>
+            <div class="endereco">
+                <h3>Endereço de Entrega:</h3>
+                <input type="text" id="endereco-entrega" placeholder="Digite seu endereço completo..." required>
+            </div>
+            <a id="finalizar" href="#" target="_blank">Finalizar Pedido no WhatsApp</a>
+        </aside>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
